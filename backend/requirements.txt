@@ -1,0 +1,29 @@
+# Django and REST
+Django>=4.2,<5.0
+djangorestframework>=3.14.0
+django-cors-headers>=4.3.0
+daphne>=4.0.0
+channels>=4.0.0
+
+# Database
+psycopg2-binary>=2.9.9
+
+# gRPC
+grpcio>=1.67.0
+grpcio-tools>=1.67.0
+
+# AI and MCP
+claude-agent-sdk>=0.1.10
+fastmcp>=2.3.0
+
+# AWS
+boto3>=1.35.0
+
+# Utilities
+python-dotenv>=1.0.0
+requests>=2.31.0
+PyYAML>=6.0.0
+
+# Testing
+pytest>=7.0.0
+pytest-django>=4.5.0

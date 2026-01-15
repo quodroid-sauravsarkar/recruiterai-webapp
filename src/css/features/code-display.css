@@ -1,0 +1,487 @@
+/**
+ * Coco TestAI - Code Display & Modal Styles
+ * Code viewer, syntax highlighting, framework selector
+ */
+
+/* ========================================
+   CODE MODAL OVERLAY (Slide-in Panel)
+   ======================================== */
+
+.code-modal-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  overflow: hidden;
+  z-index: 5000;
+  transition: width 0.2s ease-in;
+}
+
+.code-modal-overlay.show {
+  width: 50%;
+  transition: width 0.2s ease-out;
+}
+
+.code-modal {
+  background: var(--white);
+  border-left: 1px solid var(--border-color);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* ========================================
+   CODE MODAL HEADER
+   ======================================== */
+
+.code-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.code-modal-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--black-800);
+  margin: 0;
+}
+
+.code-modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.code-modal-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s;
+}
+
+.code-modal-close:hover {
+  background: var(--black-100);
+}
+
+.code-modal-close .material-symbols-sharp {
+  font-size: 20px;
+  color: var(--black-600);
+}
+
+/* ========================================
+   FRAMEWORK DROPDOWN
+   ======================================== */
+
+.custom-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-trigger {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--black-800);
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  padding: 8px 12px;
+  cursor: pointer;
+  min-width: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.dropdown-trigger:hover {
+  border-color: var(--coco-primary);
+}
+
+.dropdown-trigger:focus {
+  outline: none;
+  border-color: var(--coco-primary);
+  box-shadow: 0 0 0 2px rgba(139, 212, 126, 0.2);
+}
+
+.dropdown-selected {
+  flex: 1;
+  text-align: left;
+}
+
+.dropdown-arrow {
+  font-size: 18px;
+  color: var(--black-600);
+  transition: transform 0.2s;
+}
+
+.custom-dropdown.open .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.custom-dropdown.open .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-option {
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  font-size: 0.875rem;
+  color: var(--black-800);
+}
+
+.dropdown-option:hover {
+  background-color: rgba(139, 212, 126, 0.15);
+}
+
+.dropdown-option.selected {
+  background-color: rgba(139, 212, 126, 0.25);
+  font-weight: 500;
+}
+
+/* ========================================
+   CODE CONTENT AREA
+   ======================================== */
+
+.code-modal-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
+  background: var(--white);
+  min-height: 0;
+}
+
+.code-modal-content pre {
+  margin: 0;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  background: transparent;
+  padding: 0;
+  border: none;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.code-modal-content code {
+  color: var(--black-800);
+  display: block;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+/* ========================================
+   SYNTAX HIGHLIGHTING
+   ======================================== */
+
+.code-keyword {
+  color: #0000ff;
+  font-weight: 600;
+}
+
+.code-string {
+  color: #a31515;
+}
+
+.code-comment {
+  color: #008000;
+  font-style: italic;
+}
+
+.code-function {
+  color: #795e26;
+}
+
+.code-number {
+  color: #098658;
+}
+
+.code-variable {
+  color: #001080;
+}
+
+.code-operator {
+  color: #000000;
+}
+
+.code-punctuation {
+  color: #000000;
+}
+
+.code-class {
+  color: #267f99;
+}
+
+.code-decorator {
+  color: #795e26;
+}
+
+/* ========================================
+   COPY BUTTON
+   ======================================== */
+
+.code-copy-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.code-copy-btn:hover {
+  background: var(--black-100);
+}
+
+.code-copy-btn .material-symbols-sharp {
+  font-size: 18px;
+  color: var(--black-600);
+}
+
+.code-copy-btn.copied .material-symbols-sharp {
+  color: var(--success-text);
+}
+
+/* ========================================
+   INLINE CODE BLOCKS
+   ======================================== */
+
+.code-block {
+  background: var(--black-50);
+  border: 1px solid var(--border-color);
+  padding: var(--spacing-md);
+  margin: var(--spacing-md) 0;
+  overflow-x: auto;
+}
+
+.code-block pre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--caption-size);
+  line-height: 1.6;
+}
+
+.code-block code {
+  color: var(--black-800);
+  white-space: pre;
+}
+
+/* Code Block with Header */
+.code-block-container {
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--light-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.code-block-language {
+  font-size: var(--text-sm-size);
+  font-weight: 500;
+  color: var(--black-600);
+}
+
+.code-block-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.code-block-body {
+  background: var(--white);
+  padding: var(--spacing-md);
+  overflow-x: auto;
+}
+
+/* ========================================
+   CODE TABS (Multiple Frameworks)
+   ======================================== */
+
+.code-tabs {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+}
+
+.code-tabs-header {
+  display: flex;
+  background: var(--light-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.code-tab {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--text-sm-size);
+  font-weight: 500;
+  color: var(--black-500);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.code-tab:hover {
+  color: var(--black-700);
+  background: var(--black-50);
+}
+
+.code-tab.active {
+  color: var(--black-800);
+  background: var(--white);
+  border-bottom-color: var(--coco-primary);
+}
+
+.code-tabs-content {
+  padding: var(--spacing-md);
+  background: var(--white);
+}
+
+/* ========================================
+   CODE DIFF VIEW
+   ======================================== */
+
+.code-diff {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.code-diff-line {
+  display: block;
+  padding: 0 var(--spacing-md);
+}
+
+.code-diff-line.added {
+  background: rgba(46, 160, 67, 0.1);
+}
+
+.code-diff-line.removed {
+  background: rgba(248, 81, 73, 0.1);
+}
+
+.code-diff-line.added::before {
+  content: '+';
+  color: var(--success-text);
+  margin-right: var(--spacing-sm);
+}
+
+.code-diff-line.removed::before {
+  content: '-';
+  color: var(--error-text);
+  margin-right: var(--spacing-sm);
+}
+
+/* ========================================
+   LINE NUMBERS
+   ======================================== */
+
+.code-with-lines {
+  display: table;
+  width: 100%;
+}
+
+.code-line {
+  display: table-row;
+}
+
+.code-line-number {
+  display: table-cell;
+  width: 40px;
+  padding-right: var(--spacing-md);
+  text-align: right;
+  color: var(--black-400);
+  user-select: none;
+  font-size: 12px;
+}
+
+.code-line-content {
+  display: table-cell;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* ========================================
+   DARK MODE CODE THEME
+   ======================================== */
+
+.code-dark {
+  background: #1E1E1E;
+}
+
+.code-dark pre,
+.code-dark code {
+  color: #D4D4D4;
+}
+
+.code-dark .code-keyword {
+  color: #569CD6;
+}
+
+.code-dark .code-string {
+  color: #CE9178;
+}
+
+.code-dark .code-comment {
+  color: #6A9955;
+}
+
+.code-dark .code-function {
+  color: #DCDCAA;
+}
+
+.code-dark .code-number {
+  color: #B5CEA8;
+}
+
+.code-dark .code-variable {
+  color: #9CDCFE;
+}
+
+.code-dark .code-class {
+  color: #4EC9B0;
+}

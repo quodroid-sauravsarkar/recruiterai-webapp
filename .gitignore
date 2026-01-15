@@ -1,0 +1,50 @@
+node_modules/
+dist/
+
+# Test screenshots
+screenshots/
+*.png
+!assets/*.png
+
+# Claude Code local settings
+.claude/
+
+# Dev/test scripts
+compare-*.cjs
+compare-*.mjs
+test-*.cjs
+test-*.mjs
+screenshot-comparison.cjs
+
+# Windows artifacts
+nul
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+*.egg
+
+# Environment files
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Database
+*.sqlite3
+db.sqlite3

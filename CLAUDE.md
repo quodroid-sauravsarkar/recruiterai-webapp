@@ -1,0 +1,1 @@
+Ensure only the latest Google material symbol icons (sharp) are used for all icons.

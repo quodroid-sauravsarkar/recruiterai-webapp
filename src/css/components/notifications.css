@@ -1,0 +1,156 @@
+/**
+ * Coco TestAI - Toast Notification Styles
+ */
+
+.notification-container {
+  position: fixed;
+  top: var(--spacing-lg);
+  right: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  z-index: var(--z-toast);
+  pointer-events: none;
+}
+
+.notification {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  min-width: 300px;
+  max-width: 400px;
+  transform: translateX(120%);
+  transition: transform var(--transition-slow);
+  pointer-events: auto;
+}
+
+.notification-visible {
+  transform: translateX(0);
+}
+
+.notification-hiding {
+  transform: translateX(120%);
+  opacity: 0;
+}
+
+.notification-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.notification-message {
+  flex: 1;
+  font-size: var(--body-size);
+  color: var(--black-700);
+  line-height: 1.4;
+}
+
+.notification-close {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--transition-fast);
+}
+
+.notification-close:hover {
+  background: var(--light-bg);
+}
+
+.notification-close .material-symbols-sharp {
+  font-size: 16px;
+  color: var(--black-500);
+}
+
+/* Notification Types */
+.notification-success {
+  border-left: 4px solid var(--success-text);
+}
+
+.notification-success .notification-icon {
+  color: var(--success-text);
+}
+
+.notification-error {
+  border-left: 4px solid var(--error-text);
+}
+
+.notification-error .notification-icon {
+  color: var(--error-text);
+}
+
+.notification-warning {
+  border-left: 4px solid var(--warning-text);
+}
+
+.notification-warning .notification-icon {
+  color: var(--warning-text);
+}
+
+.notification-info {
+  border-left: 4px solid var(--info-text);
+}
+
+.notification-info .notification-icon {
+  color: var(--info-text);
+}
+
+/* Notification Toast - Simple toast for quick feedback */
+.notification-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #E3F2FD;
+  color: #1565C0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+  font-size: 0.875rem;
+  font-weight: 500;
+  animation: slideInToast 0.3s ease;
+}
+
+.notification-toast .material-symbols-sharp {
+  font-size: 20px;
+}
+
+.notification-toast.success {
+  background: #E8F5E9;
+  color: #2E7D32;
+}
+
+.notification-toast.error {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.notification-toast.warning {
+  background: #FFF8E1;
+  color: #F57C00;
+}
+
+.notification-toast.info {
+  background: #E3F2FD;
+  color: #1565C0;
+}
+
+@keyframes slideInToast {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

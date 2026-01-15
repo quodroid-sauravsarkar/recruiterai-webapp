@@ -1,0 +1,210 @@
+/**
+ * Coco TestAI - Notifications Page
+ */
+
+.notifications-page-tabs {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.notifications-page-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: none;
+  border: none;
+  font-size: var(--body-size);
+  font-weight: 500;
+  color: var(--black-500);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all var(--transition-fast);
+}
+
+.notifications-page-tab:hover {
+  color: var(--black-700);
+}
+
+.notifications-page-tab.active {
+  color: var(--black-800);
+  border-bottom-color: var(--coco-orange);
+}
+
+.tab-count {
+  background: var(--light-bg);
+  color: var(--black-600);
+  font-size: var(--caption-size);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.tab-count.unread {
+  background: var(--error-text);
+  color: var(--white);
+}
+
+.notifications-page-list {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.notifications-page-group-header {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--caption-size);
+  font-weight: 600;
+  color: var(--black-500);
+  background: var(--light-bg);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.notifications-page-group:first-child .notifications-page-group-header {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.notifications-page-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.notifications-page-item:last-child {
+  border-bottom: none;
+}
+
+.notifications-page-item:hover {
+  background: var(--light-bg);
+}
+
+.notifications-page-item.unread {
+  background: rgba(33, 150, 243, 0.05);
+}
+
+.notifications-page-item.unread:hover {
+  background: rgba(33, 150, 243, 0.08);
+}
+
+.notifications-page-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.notifications-page-icon.success {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.notifications-page-icon.warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.notifications-page-icon.error {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.notifications-page-icon.info {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.notifications-page-icon .material-symbols-sharp {
+  font-size: 20px;
+}
+
+.notifications-page-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notifications-page-title {
+  font-size: var(--body-size);
+  font-weight: 600;
+  color: var(--black-800);
+}
+
+.notifications-page-message {
+  font-size: var(--body-size);
+  color: var(--black-600);
+  line-height: 1.5;
+}
+
+.notifications-page-time {
+  font-size: var(--caption-size);
+  color: var(--black-400);
+  margin-top: 4px;
+}
+
+.notifications-page-dismiss {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  transition: all var(--transition-fast);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.notifications-page-item:hover .notifications-page-dismiss {
+  opacity: 1;
+}
+
+.notifications-page-dismiss:hover {
+  background: var(--border-color);
+}
+
+.notifications-page-dismiss .material-symbols-sharp {
+  font-size: 18px;
+  color: var(--black-500);
+}
+
+.notifications-page-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-3xl);
+  text-align: center;
+  color: var(--black-400);
+}
+
+.notifications-page-empty .material-symbols-sharp {
+  font-size: 64px;
+  margin-bottom: var(--spacing-md);
+  color: var(--black-300);
+}
+
+.notifications-page-empty h3 {
+  font-size: var(--heading-3-size);
+  color: var(--black-600);
+  margin-bottom: var(--spacing-xs);
+}
+
+.notifications-page-empty p {
+  font-size: var(--body-size);
+  color: var(--black-400);
+}

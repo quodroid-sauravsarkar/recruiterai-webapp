@@ -1,0 +1,311 @@
+/**
+ * RecruiterAI - Badge Components
+ */
+
+/* Base Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  padding: 2px var(--spacing-sm);
+  font-size: var(--text-sm-size);
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  border-radius: 4px;
+}
+
+.badge .material-symbols-sharp {
+  font-size: 14px;
+}
+
+/* ===== Job Stage Badges ===== */
+.badge-active,
+.badge.badge-active {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.badge-draft,
+.badge.badge-draft {
+  background: var(--black-100);
+  color: var(--black-600);
+}
+
+.badge-paused,
+.badge.badge-paused {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.badge-closed,
+.badge.badge-closed {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+/* ===== Interview Status Badges ===== */
+.badge-success,
+.badge.badge-success {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.badge-warning,
+.badge.badge-warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.badge-error,
+.badge.badge-error {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.badge-info,
+.badge.badge-info {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.badge-primary,
+.badge.badge-primary {
+  background: var(--primary-color);
+  color: white;
+}
+
+.badge-default,
+.badge.badge-default {
+  background: var(--black-100);
+  color: var(--black-600);
+}
+
+/* ===== Interview Source Badges ===== */
+.badge-self-service {
+  background: #E8F4FD;
+  color: #1976D2;
+}
+
+.badge-proctored {
+  background: #F3E5F5;
+  color: #7B1FA2;
+}
+
+/* ===== Priority Badges ===== */
+.priority-badge {
+  padding: 2px var(--spacing-sm);
+  font-size: var(--text-sm-size);
+  font-weight: 600;
+}
+
+.priority-badge.critical,
+.badge-critical {
+  background: var(--priority-critical-bg);
+  color: var(--priority-critical-text);
+}
+
+.priority-badge.high,
+.badge-high {
+  background: var(--priority-high-bg);
+  color: var(--priority-high-text);
+}
+
+.priority-badge.medium,
+.badge-medium {
+  background: var(--priority-medium-bg);
+  color: var(--priority-medium-text);
+}
+
+.priority-badge.low,
+.badge-low {
+  background: var(--priority-low-bg);
+  color: var(--priority-low-text);
+}
+
+/* ===== Status Badges (Legacy) ===== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  padding: 2px var(--spacing-sm);
+  font-size: var(--text-sm-size);
+  font-weight: 500;
+}
+
+.status-badge.passed,
+.badge-passed {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status-badge.failed,
+.badge-failed {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.status-badge.in-progress,
+.badge-in-progress {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.status-badge.pending,
+.badge-pending {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.status-badge.aborted,
+.badge-aborted {
+  background: var(--black-100);
+  color: var(--black-600);
+}
+
+/* ===== Type Badges ===== */
+.type-badge,
+.badge-type {
+  background: var(--black-100);
+  color: var(--black-600);
+}
+
+.type-badge.functional {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.type-badge.integration {
+  background: #EDE7F6;
+  color: #5E35B1;
+}
+
+/* ===== Category Badges ===== */
+.category-badge {
+  background: var(--black-50);
+  color: var(--black-600);
+  font-size: var(--text-xs-size);
+}
+
+.category-badge.positive {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.category-badge.negative {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.category-badge.edge-case {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+/* ===== Status Dot ===== */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot.passed { background: var(--success-text); }
+.status-dot.failed { background: var(--error-text); }
+.status-dot.in-progress { background: var(--info-text); }
+.status-dot.pending { background: var(--warning-text); }
+.status-dot.aborted { background: var(--black-400); }
+
+/* ===== Count Badge ===== */
+.count-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--spacing-xs);
+  background: var(--black-100);
+  color: var(--black-600);
+  font-size: var(--text-xs-size);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+}
+
+/* ===== Provider Badges ===== */
+.provider-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--light-bg);
+  font-size: var(--caption-size);
+  color: var(--black-700);
+}
+
+.provider-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ===== Score Badges ===== */
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  padding: 4px 8px;
+  font-weight: 600;
+  font-size: var(--text-sm-size);
+  border-radius: 4px;
+}
+
+.score-badge.excellent {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.score-badge.good {
+  background: #E8F5E9;
+  color: #2E7D32;
+}
+
+.score-badge.average {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.score-badge.poor {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+/* ===== Recommendation Badges ===== */
+.recommendation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-weight: 600;
+  font-size: var(--text-sm-size);
+  border-radius: 4px;
+}
+
+.recommendation-badge.strong-hire {
+  background: #C8E6C9;
+  color: #1B5E20;
+}
+
+.recommendation-badge.hire {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.recommendation-badge.maybe {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.recommendation-badge.no-hire {
+  background: var(--error-bg);
+  color: var(--error-text);
+}

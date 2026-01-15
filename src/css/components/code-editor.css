@@ -1,0 +1,490 @@
+/* ========================================
+   CodeEditor Component - 2025 Modern Code Editor
+   ========================================
+
+   Features:
+   - Live syntax highlighting
+   - Line numbers
+   - Tab/auto-indent support
+   - Dark/light mode
+   - Responsive design
+
+   Inspired by: VS Code, Monaco Editor, GitHub
+   ======================================== */
+
+/* Base Container */
+.code-editor {
+  --ce-bg: #FAFAFA;
+  --ce-bg-header: #F5F5F5;
+  --ce-bg-gutter: #F0F0F0;
+  --ce-border: #E5E5E5;
+  --ce-text: #1F2937;
+  --ce-text-muted: #6B7280;
+  --ce-line-number: #9CA3AF;
+  --ce-selection: rgba(59, 130, 246, 0.3);
+  --ce-cursor: #1F2937;
+
+  /* Syntax Colors - Light Theme (VS Code Light+) */
+  --ce-keyword: #0000FF;
+  --ce-string: #A31515;
+  --ce-comment: #008000;
+  --ce-number: #098658;
+  --ce-function: #795E26;
+  --ce-builtin: #267F99;
+  --ce-operator: #000000;
+  --ce-decorator: #AF00DB;
+
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ce-border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--ce-bg);
+}
+
+/* Dark Theme */
+.code-editor.ce-dark {
+  --ce-bg: #1E1E1E;
+  --ce-bg-header: #252526;
+  --ce-bg-gutter: #1E1E1E;
+  --ce-border: #3C3C3C;
+  --ce-text: #D4D4D4;
+  --ce-text-muted: #858585;
+  --ce-line-number: #858585;
+  --ce-selection: rgba(38, 79, 120, 0.6);
+  --ce-cursor: #AEAFAD;
+
+  /* Syntax Colors - Dark Theme (VS Code Dark+) */
+  --ce-keyword: #569CD6;
+  --ce-string: #CE9178;
+  --ce-comment: #6A9955;
+  --ce-number: #B5CEA8;
+  --ce-function: #DCDCAA;
+  --ce-builtin: #4EC9B0;
+  --ce-operator: #D4D4D4;
+  --ce-decorator: #C586C0;
+}
+
+/* Header */
+.ce-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--ce-bg-header);
+  border-bottom: 1px solid var(--ce-border);
+  min-height: 40px;
+}
+
+.ce-file-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ce-filename {
+  font-weight: 600;
+  color: var(--ce-text);
+  font-size: 13px;
+}
+
+.ce-language {
+  font-size: 11px;
+  color: var(--ce-text-muted);
+  padding: 2px 8px;
+  background: var(--ce-bg);
+  border-radius: 4px;
+  border: 1px solid var(--ce-border);
+}
+
+.ce-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ce-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--ce-text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ce-action-btn:hover {
+  background: var(--ce-bg);
+  border-color: var(--ce-border);
+  color: var(--ce-text);
+}
+
+.ce-action-btn .material-symbols-sharp {
+  font-size: 18px;
+}
+
+/* Editor Body */
+.ce-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Line Numbers */
+.ce-line-numbers {
+  flex-shrink: 0;
+  width: 50px;
+  padding: 12px 0;
+  background: var(--ce-bg-gutter);
+  border-right: 1px solid var(--ce-border);
+  overflow: hidden;
+  user-select: none;
+  text-align: right;
+}
+
+.ce-line-number {
+  padding: 0 12px 0 8px;
+  color: var(--ce-line-number);
+  font-size: 12px;
+  line-height: 1.6;
+  height: calc(13px * 1.6);
+}
+
+/* Code Area */
+.ce-code-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Syntax Highlighted Pre (background layer) */
+.ce-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 12px 16px;
+  overflow: auto;
+  white-space: pre;
+  word-wrap: normal;
+  color: var(--ce-text);
+  background: transparent;
+  pointer-events: none;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.ce-highlight code {
+  display: block;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  tab-size: 2;
+}
+
+/* Editable Textarea (foreground layer, transparent) */
+.ce-textarea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 12px 16px;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow: auto;
+  white-space: pre;
+  word-wrap: normal;
+  color: transparent;
+  caret-color: var(--ce-cursor);
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  tab-size: 2;
+  -webkit-text-fill-color: transparent;
+}
+
+.ce-textarea::selection {
+  background: var(--ce-selection);
+  -webkit-text-fill-color: var(--ce-text);
+}
+
+.ce-textarea::placeholder {
+  color: var(--ce-text-muted);
+  -webkit-text-fill-color: var(--ce-text-muted);
+}
+
+.ce-textarea:focus {
+  outline: none;
+}
+
+/* Sync scrollbars */
+.ce-textarea::-webkit-scrollbar,
+.ce-highlight::-webkit-scrollbar,
+.ce-line-numbers::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.ce-textarea::-webkit-scrollbar-track,
+.ce-highlight::-webkit-scrollbar-track,
+.ce-line-numbers::-webkit-scrollbar-track {
+  background: var(--ce-bg);
+}
+
+.ce-textarea::-webkit-scrollbar-thumb,
+.ce-highlight::-webkit-scrollbar-thumb,
+.ce-line-numbers::-webkit-scrollbar-thumb {
+  background: var(--ce-border);
+  border-radius: 6px;
+  border: 3px solid var(--ce-bg);
+}
+
+.ce-textarea::-webkit-scrollbar-thumb:hover,
+.ce-highlight::-webkit-scrollbar-thumb:hover,
+.ce-line-numbers::-webkit-scrollbar-thumb:hover {
+  background: var(--ce-text-muted);
+}
+
+/* Dark mode scrollbar */
+.code-editor.ce-dark .ce-textarea::-webkit-scrollbar-thumb,
+.code-editor.ce-dark .ce-highlight::-webkit-scrollbar-thumb,
+.code-editor.ce-dark .ce-line-numbers::-webkit-scrollbar-thumb {
+  background: #4A4A4A;
+}
+
+.code-editor.ce-dark .ce-textarea::-webkit-scrollbar-thumb:hover,
+.code-editor.ce-dark .ce-highlight::-webkit-scrollbar-thumb:hover,
+.code-editor.ce-dark .ce-line-numbers::-webkit-scrollbar-thumb:hover {
+  background: #5A5A5A;
+}
+
+/* Footer */
+.ce-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: var(--ce-bg-header);
+  border-top: 1px solid var(--ce-border);
+  font-size: 11px;
+  color: var(--ce-text-muted);
+}
+
+.ce-stats {
+  font-variant-numeric: tabular-nums;
+}
+
+.ce-hints {
+  opacity: 0.7;
+}
+
+/* Syntax Highlighting Classes */
+.ce-keyword {
+  color: var(--ce-keyword);
+  font-weight: 500;
+}
+
+.ce-string {
+  color: var(--ce-string);
+}
+
+.ce-comment {
+  color: var(--ce-comment);
+  font-style: italic;
+}
+
+.ce-number {
+  color: var(--ce-number);
+}
+
+.ce-function {
+  color: var(--ce-function);
+}
+
+.ce-builtin {
+  color: var(--ce-builtin);
+}
+
+.ce-operator {
+  color: var(--ce-operator);
+}
+
+.ce-decorator {
+  color: var(--ce-decorator);
+}
+
+/* Focus state */
+.code-editor:focus-within {
+  border-color: var(--coco-primary, #9FE793);
+  box-shadow: 0 0 0 3px rgba(159, 231, 147, 0.2);
+}
+
+/* Read-only state */
+.code-editor.ce-readonly {
+  border-color: var(--ce-border);
+  background: var(--ce-bg-header);
+}
+
+.code-editor.ce-readonly .ce-body {
+  opacity: 0.85;
+}
+
+.code-editor.ce-readonly .ce-textarea {
+  cursor: default;
+}
+
+.code-editor.ce-readonly .ce-textarea::selection {
+  background: var(--ce-selection);
+}
+
+.code-editor.ce-readonly .ce-footer {
+  background: var(--ce-bg-header);
+}
+
+.code-editor.ce-readonly .ce-footer .ce-hints {
+  display: none;
+}
+
+/* Read-only indicator badge */
+.ce-readonly-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: var(--ce-bg);
+  border: 1px solid var(--ce-border);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ce-text-muted);
+  margin-left: auto;
+}
+
+.ce-readonly-badge .material-symbols-sharp {
+  font-size: 14px;
+}
+
+/* Editable state - green border to indicate active editing */
+.code-editor.ce-editable {
+  border-color: var(--coco-primary, #9FE793);
+}
+
+.code-editor.ce-editable .ce-footer {
+  background: rgba(159, 231, 147, 0.1);
+}
+
+/* Editable indicator badge */
+.ce-editable-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: rgba(159, 231, 147, 0.2);
+  border: 1px solid var(--coco-primary, #9FE793);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #2E7D32;
+  margin-left: auto;
+}
+
+.code-editor.ce-dark .ce-editable-badge {
+  background: rgba(159, 231, 147, 0.15);
+  color: #9FE793;
+}
+
+.ce-editable-badge .material-symbols-sharp {
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .code-editor {
+    font-size: 12px;
+  }
+
+  .ce-line-numbers {
+    width: 40px;
+  }
+
+  .ce-line-number {
+    padding: 0 8px 0 4px;
+    font-size: 11px;
+  }
+
+  .ce-highlight,
+  .ce-textarea {
+    padding: 10px 12px;
+  }
+
+  .ce-footer .ce-hints {
+    display: none;
+  }
+}
+
+/* Animation for copy feedback */
+@keyframes ce-copy-flash {
+  0% { background: rgba(159, 231, 147, 0.3); }
+  100% { background: transparent; }
+}
+
+.ce-copy-success {
+  animation: ce-copy-flash 0.5s ease;
+}
+
+/* Mini map (future enhancement placeholder) */
+.ce-minimap {
+  display: none; /* Placeholder for future minimap feature */
+}
+
+/* Bracket matching highlight (future enhancement placeholder) */
+.ce-bracket-match {
+  background: rgba(255, 215, 0, 0.3);
+  border-radius: 2px;
+}
+
+/* Current line highlight */
+.ce-current-line {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.code-editor.ce-dark .ce-current-line {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Error/warning gutter markers (future enhancement) */
+.ce-gutter-marker {
+  position: absolute;
+  left: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+.ce-gutter-marker.error {
+  background: #EF4444;
+}
+
+.ce-gutter-marker.warning {
+  background: #F59E0B;
+}
+
+.ce-gutter-marker.info {
+  background: #3B82F6;
+}

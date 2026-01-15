@@ -1,0 +1,169 @@
+/**
+ * Coco TestAI - App Layout
+ */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  min-width: 0;
+  background: var(--light-bg);
+  position: relative;
+}
+
+.page-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.page-container.loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Page Structure */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-xl);
+}
+
+.page-header-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-title {
+  font-size: var(--heading-1-size);
+  font-weight: 700;
+  color: var(--black-900);
+  margin: 0;
+}
+
+.page-subtitle {
+  font-size: var(--body-regular-size);
+  color: var(--black-500);
+  margin: 0;
+}
+
+.page-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+/* Error State */
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-3xl);
+  text-align: center;
+  color: var(--black-500);
+}
+
+.error-state .material-symbols-sharp {
+  font-size: 48px;
+  color: var(--error-text);
+  margin-bottom: var(--spacing-md);
+}
+
+.error-state h2 {
+  font-size: var(--heading-2-size);
+  color: var(--black-800);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Panel Divider */
+.panel-divider {
+  width: 1px;
+  background: var(--border-color);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.divider-btn {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  z-index: 10;
+}
+
+.divider-btn:hover {
+  background: var(--light-bg);
+  border-color: var(--black-300);
+}
+
+.divider-btn .material-symbols-sharp {
+  font-size: 16px;
+  color: var(--black-500);
+}
+
+/* Collapsed Panel Strip */
+.collapsed-panel-strip {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-sm);
+  background: var(--white);
+  border-right: 1px solid var(--border-color);
+}
+
+.collapsed-panel-strip.visible {
+  display: flex;
+}
+
+.strip-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  transition: all var(--transition-fast);
+}
+
+.strip-btn:hover {
+  background: var(--light-bg);
+}
+
+.strip-btn .material-symbols-sharp {
+  font-size: 20px;
+  color: var(--black-600);
+}

@@ -1,0 +1,1757 @@
+/* ========================================
+   Modern Data Table - 2025 Best Practices
+   ========================================
+
+   Design Principles:
+   - Minimal visual noise (no vertical lines)
+   - Sticky header with frosted glass
+   - Row hover actions (appear on hover)
+   - Left-align text, right-align numbers
+   - Column menus on hover
+   - Subtle row highlighting
+   - 44px+ row height for touch targets
+   - Dark mode support
+
+   Inspired by: Linear, Notion, Airtable
+   ======================================== */
+
+/* Table Container */
+.modern-table {
+    --table-bg: var(--white);
+    --table-header-bg: rgba(249, 250, 251, 0.85);
+    --table-row-hover: rgba(0, 0, 0, 0.02);
+    --table-row-selected: rgba(0, 0, 0, 0.04); /* Neutral gray - per brand guidelines */
+    --table-border: rgba(0, 0, 0, 0.06);
+    --table-divider: rgba(0, 0, 0, 0.04);
+    --table-text-primary: #1a1a1a;
+    --table-text-secondary: #6b7280;
+    --table-text-muted: #9ca3af;
+
+    background: var(--table-bg);
+    border: 1px solid var(--table-border);
+    border-radius: 0;
+    overflow: visible; /* Allow dropdowns to overflow */
+    font-size: 13px;
+    line-height: 1.5;
+    position: relative; /* Establish stacking context */
+}
+
+/* 2025 Best Practice: Scrollable inner content with minimum width */
+.modern-table-inner {
+    min-width: 1100px; /* Ensures columns don't compress */
+    width: 100%;
+    overflow-x: auto; /* Enable horizontal scrolling on inner container */
+}
+
+/* 2025 Best Practice: Subtle custom scrollbar */
+.modern-table-inner::-webkit-scrollbar {
+    height: 8px;
+}
+
+.modern-table-inner::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modern-table-inner::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 0;
+}
+
+.modern-table-inner::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .modern-table-inner::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+[data-theme="dark"] .modern-table-inner::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Dark mode variables */
+[data-theme="dark"] .modern-table {
+    --table-bg: #1a1a1a;
+    --table-header-bg: rgba(30, 30, 30, 0.9);
+    --table-row-hover: rgba(255, 255, 255, 0.03);
+    --table-row-selected: rgba(255, 255, 255, 0.08); /* Neutral - per brand guidelines */
+    --table-border: rgba(255, 255, 255, 0.08);
+    --table-divider: rgba(255, 255, 255, 0.04);
+    --table-text-primary: #f5f5f5;
+    --table-text-secondary: #a1a1aa;
+    --table-text-muted: #71717a;
+}
+
+/* Table Header */
+.modern-table-header {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 16px;
+    background: var(--table-header-bg);
+    /* Removed backdrop-filter as it creates a containing block that breaks position:fixed dropdowns */
+    border-bottom: 1px solid var(--table-divider);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    gap: 0;
+    overflow: visible;
+}
+
+/* Header Cell */
+.modern-table-header-cell {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 12px;
+    height: 100%;
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--table-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    overflow: visible;
+    position: relative;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+/* Column widths */
+.modern-table-header-cell.col-checkbox { width: 40px; justify-content: center; padding: 0; }
+.modern-table-header-cell.col-id { width: 70px; }
+.modern-table-header-cell.col-name { flex: 1; min-width: 200px; }
+.modern-table-header-cell.col-story { width: 100px; }
+.modern-table-header-cell.col-suite { width: 120px; }
+.modern-table-header-cell.col-type { width: 90px; }
+.modern-table-header-cell.col-category { width: 90px; }
+.modern-table-header-cell.col-priority { width: 100px; }
+.modern-table-header-cell.col-status { width: 90px; }
+.modern-table-header-cell.col-assignee { width: 80px; }
+.modern-table-header-cell.col-created { width: 90px; }
+.modern-table-header-cell.col-actions {
+    width: 76px; /* Match cell width */
+    padding-right: 16px; /* Match cell padding */
+    margin-right: -16px; /* Match cell margin */
+    /* 2025 Best Practice: Sticky actions column - always visible when scrolling */
+    position: sticky;
+    right: 0;
+    background: var(--table-header-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 2;
+    /* 2025 Best Practice: Subtle border for clean separation */
+    border-left: 1px solid var(--table-border);
+}
+
+/* Sortable column styles - 2025 Best Practice: Click header to sort */
+.modern-table-header-cell.sortable {
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.modern-table-header-cell.sortable:hover {
+    color: var(--table-text-primary);
+}
+
+/* Sort indicator appears after column label when sorted */
+.modern-table-header-cell.sortable .header-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.modern-table-header-cell.sortable .header-text::after {
+    font-family: 'Material Symbols Sharp';
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.modern-table-header-cell.sort-asc .header-text::after {
+    content: 'arrow_upward';
+    opacity: 1;
+}
+
+.modern-table-header-cell.sort-desc .header-text::after {
+    content: 'arrow_downward';
+    opacity: 1;
+}
+
+.modern-table-header-cell.sort-asc,
+.modern-table-header-cell.sort-desc {
+    color: var(--coco-primary);
+}
+
+/* Column Menu Button */
+.modern-table-header-cell .col-menu-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: none;
+    background: transparent;
+    color: var(--table-text-muted);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease, visibility 0.15s ease, background 0.15s ease;
+    border-radius: 0;
+    margin-left: auto;
+}
+
+.modern-table-header-cell:hover .col-menu-trigger,
+.modern-table-header-cell.menu-open .col-menu-trigger {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Ensure icon hides when not hovering and menu is closed */
+.modern-table-header-cell:not(:hover):not(.menu-open) .col-menu-trigger {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+.modern-table-header-cell .col-menu-trigger:hover {
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--table-text-primary);
+}
+
+.modern-table-header-cell .col-menu-trigger .material-symbols-sharp {
+    font-size: 16px;
+}
+
+/* Column Menu Dropdown */
+.col-dropdown,
+.col-menu {
+    position: fixed; /* Fixed to escape overflow containers */
+    min-width: 160px;
+    background: var(--table-bg, #ffffff);
+    border: 1px solid var(--table-border);
+    border-radius: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    z-index: 99999; /* Very high to escape all stacking contexts */
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    padding: 4px;
+}
+
+/* Show dropdown when header cell has menu-open class */
+.modern-table-header-cell.menu-open .col-dropdown {
+    display: flex;
+}
+
+/* Column Menu Items */
+.col-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--table-text-primary, #172B4D);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+    transition: background 0.1s ease;
+}
+
+.col-menu-item:hover {
+    background: var(--table-row-hover, rgba(0, 0, 0, 0.04));
+}
+
+.col-menu-item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.col-menu-item:disabled:hover {
+    background: transparent;
+}
+
+.col-menu-item .material-symbols-sharp {
+    font-size: 18px;
+    color: var(--table-text-secondary, #6b778c);
+}
+
+.col-menu-divider {
+    height: 1px;
+    background: var(--table-divider, rgba(0, 0, 0, 0.06));
+    margin: 4px 0;
+}
+
+.col-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--table-text-primary);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+    transition: background 0.1s ease;
+}
+
+.col-dropdown-item:hover {
+    background: var(--table-row-hover);
+}
+
+.col-dropdown-item .material-symbols-sharp {
+    font-size: 18px;
+    color: var(--table-text-secondary);
+}
+
+.col-dropdown-divider {
+    height: 1px;
+    background: var(--table-divider);
+    margin: 4px 0;
+}
+
+/* Table Body */
+.modern-table-body {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+}
+
+/* Table Row */
+.modern-table-row {
+    display: flex;
+    align-items: stretch; /* Changed from center to allow action column to stretch full height */
+    min-height: 44px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--table-divider);
+    transition: background 0.1s ease;
+    position: relative;
+    overflow: visible;
+}
+
+.modern-table-row:last-child {
+    border-bottom: none;
+}
+
+.modern-table-row:hover {
+    background: var(--table-row-hover);
+}
+
+.modern-table-row.selected {
+    background: var(--table-row-selected);
+}
+
+.modern-table-row.active {
+    background: rgba(159, 231, 147, 0.15);
+    border-left: 3px solid var(--coco-primary);
+}
+
+.modern-table-row.active:hover {
+    background: rgba(159, 231, 147, 0.2);
+}
+
+/* Row Cell */
+.modern-table-cell {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--table-text-primary);
+    flex-shrink: 0;
+}
+
+/* Cell widths (match header) */
+.modern-table-cell.col-checkbox { width: 40px; justify-content: center; padding: 0; }
+.modern-table-cell.col-id { width: 70px; font-family: var(--font-mono); font-size: 12px; color: var(--table-text-secondary); }
+.modern-table-cell.col-name { flex: 1; min-width: 200px; font-weight: 500; }
+.modern-table-cell.col-story { width: 100px; }
+.modern-table-cell.col-suite { width: 120px; }
+.modern-table-cell.col-type { width: 90px; }
+.modern-table-cell.col-category { width: 90px; }
+.modern-table-cell.col-priority { width: 100px; }
+.modern-table-cell.col-status { width: 90px; }
+.modern-table-cell.col-assignee { width: 80px; }
+.modern-table-cell.col-created { width: 90px; color: var(--table-text-secondary); font-size: 12px; }
+.modern-table-cell.col-actions {
+    width: 76px; /* 60px content + 16px to cover row right padding */
+    padding: 0 16px 0 8px; /* Extra right padding to cover row padding gap */
+    justify-content: flex-end;
+    overflow: visible;
+    /* 2025 Best Practice: Sticky actions column - always visible when scrolling */
+    position: sticky;
+    right: 0;
+    background: var(--table-bg);
+    /* z-index: 6 to be higher than group header (z-index: 5) so it covers properly */
+    z-index: 6;
+    /* 2025 Best Practice: Subtle border for clean separation */
+    border-left: 1px solid var(--table-border);
+    /* Fix white blocks: ensure full height coverage by stretching to row height */
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    /* Compensate for row padding by using negative margin */
+    margin-right: -16px;
+}
+
+/* Row hover: use OPAQUE background for sticky column to prevent text bleed-through */
+.modern-table-row:hover .modern-table-cell.col-actions {
+    background: #fafafa; /* Opaque equivalent of rgba(0,0,0,0.02) on white */
+}
+
+.modern-table-row.selected .modern-table-cell.col-actions {
+    background: #f5f5f5; /* Opaque equivalent of rgba(0,0,0,0.04) on white */
+}
+
+/* Dark mode: opaque backgrounds for sticky column */
+[data-theme="dark"] .modern-table-cell.col-actions {
+    background: #1a1a1a;
+}
+
+[data-theme="dark"] .modern-table-row:hover .modern-table-cell.col-actions {
+    background: #1f1f1f; /* Opaque equivalent of rgba(255,255,255,0.03) on dark */
+}
+
+[data-theme="dark"] .modern-table-row.selected .modern-table-cell.col-actions {
+    background: #262626; /* Opaque equivalent of rgba(255,255,255,0.08) on dark */
+}
+
+/* Checkbox styling */
+.modern-table-cell.col-checkbox input[type="checkbox"],
+.modern-table-header-cell.col-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #6b7280 !important; /* Grey checkbox */
+    background: transparent !important;
+    -webkit-appearance: checkbox;
+    appearance: checkbox;
+}
+
+/* Name cell - hide redundant status icon (status is in STATUS column) */
+.modern-table-cell.col-name {
+    gap: 8px;
+}
+
+.modern-table-cell.col-name .status-icon {
+    display: none;
+}
+
+.modern-table-cell .status-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.modern-table-cell .status-icon .material-symbols-sharp {
+    font-size: 18px;
+}
+
+.modern-table-cell .status-icon.passed { color: #22c55e; }
+.modern-table-cell .status-icon.failed { color: #ef4444; }
+.modern-table-cell .status-icon.pending { color: #f59e0b; }
+.modern-table-cell .status-icon.skipped { color: #9ca3af; }
+
+.modern-table-cell .name-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Story Link */
+.modern-table-cell .story-link {
+    color: #0052CC; /* Standard link blue - readable and accessible */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+.modern-table-cell .story-link:hover {
+    color: #0747A6;
+    text-decoration: underline;
+}
+
+/* Suite Chips Container - 2025 Best Practice: Multi-category display */
+.modern-table-cell.col-suite {
+    gap: 4px;
+    overflow: visible; /* Allow tooltip to show */
+    position: relative; /* Required for tooltip positioning */
+}
+
+.suite-chips {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    min-width: 0; /* Allow flex children to shrink below content size */
+    overflow: hidden; /* 2025: Keep chips within column bounds */
+}
+
+/* Individual Suite Chip - 2025 Best Practice: Truncate gracefully within column bounds */
+.suite-chip {
+    display: inline-block; /* inline-block required for text-overflow: ellipsis */
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--table-text-secondary);
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70px; /* 2025: Truncate long names, leave room for +N badge */
+    flex-shrink: 1;
+    min-width: 0;
+    vertical-align: middle;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.suite-chip:hover {
+    background: rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.12);
+}
+
+/* +N More Badge - 2025: Neutral grey for readability */
+.suite-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--table-text-secondary);
+    background: var(--black-100);
+    border: 1px solid var(--black-200);
+    border-radius: 0;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0; /* 2025: Badge never shrinks - chip truncates instead */
+    transition: background 0.15s ease;
+}
+
+.suite-more:hover {
+    background: var(--black-200);
+}
+
+/* Suite Tooltip (shows all suites on hover) */
+.suite-tooltip {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 120px;
+    max-width: 200px;
+    padding: 8px 10px;
+    background: var(--table-bg);
+    border: 1px solid var(--table-border);
+    border-radius: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+
+/* Show tooltip when hovering on the +N badge or the tooltip itself */
+/* Tooltip is now a sibling of .suite-chips (direct child of .col-suite) */
+.col-suite:has(.suite-more):hover .suite-tooltip,
+.suite-tooltip:hover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.suite-tooltip-title {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--table-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+}
+
+.suite-tooltip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.suite-tooltip-item {
+    font-size: 12px;
+    color: var(--table-text-primary);
+    padding: 2px 0;
+}
+
+/* Dark mode support */
+[data-theme="dark"] .suite-chip {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .suite-chip:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+[data-theme="dark"] .suite-more {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+[data-theme="dark"] .suite-more:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* Legacy single suite badge (fallback) */
+.modern-table-cell .suite-badge {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--table-text-secondary);
+    background: none !important;
+    border: none !important;
+    padding: 0;
+}
+
+/* Type - plain text, no badge */
+.modern-table-cell .type-badge,
+.modern-table-cell .type-badge.functional,
+.modern-table-cell .type-badge.integration,
+.modern-table-cell .type-badge.regression,
+.modern-table-cell .type-badge.smoke,
+.modern-table-cell .type-badge.e2e {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--table-text-secondary);
+    text-transform: capitalize;
+    background: none !important;
+    border: none !important;
+    padding: 0;
+}
+
+/* Category - plain text, no badge */
+.modern-table-cell .category-badge,
+.modern-table-cell .category-badge.positive,
+.modern-table-cell .category-badge.negative,
+.modern-table-cell .category-badge.edge-case {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--table-text-secondary);
+    text-transform: capitalize;
+    background: none !important;
+    border: none !important;
+    padding: 0;
+}
+
+/* Priority - plain text only, no backgrounds */
+.modern-table-cell .priority-badge,
+.modern-table-cell .priority-badge.critical,
+.modern-table-cell .priority-badge.high,
+.modern-table-cell .priority-badge.medium,
+.modern-table-cell .priority-badge.low {
+    font-size: 13px;
+    font-weight: 500;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    min-width: auto !important;
+}
+
+/* Hide the icon, just show text */
+.modern-table-cell .priority-badge .material-symbols-sharp {
+    display: none;
+}
+
+.modern-table-cell .priority-badge.critical { color: #dc2626 !important; }
+.modern-table-cell .priority-badge.high { color: #ea580c !important; }
+.modern-table-cell .priority-badge.medium { color: var(--table-text-secondary) !important; }
+.modern-table-cell .priority-badge.low { color: var(--table-text-secondary) !important; }
+
+/* Status - plain text with small colored dot, no backgrounds */
+.modern-table-cell .status-badge,
+.modern-table-cell .status-badge.passed,
+.modern-table-cell .status-badge.failed,
+.modern-table-cell .status-badge.pending,
+.modern-table-cell .status-badge.skipped {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--table-text-secondary) !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.modern-table-cell .status-badge .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.modern-table-cell .status-badge.passed .dot { background: #22c55e; }
+.modern-table-cell .status-badge.failed .dot { background: #ef4444; }
+.modern-table-cell .status-badge.pending .dot { background: #f59e0b; }
+.modern-table-cell .status-badge.skipped .dot { background: #9ca3af; }
+
+/* Assignee avatar */
+.modern-table-cell .avatar.tiny {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+}
+
+/* Row Actions (appear on hover) */
+.modern-table-row .row-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.modern-table-row:hover .row-actions {
+    opacity: 1;
+}
+
+.modern-table-row .row-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: var(--table-text-secondary);
+    cursor: pointer;
+    border-radius: 0;
+    transition: background 0.1s ease, color 0.1s ease;
+}
+
+.modern-table-row .row-action-btn:hover {
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--table-text-primary);
+}
+
+/* 2025 Best Practice: Primary action button gets accent color on hover */
+.modern-table-row .row-action-btn.primary:hover {
+    background: rgba(34, 197, 94, 0.1);
+    color: #16a34a;
+}
+
+.modern-table-row .row-action-btn .material-symbols-sharp {
+    font-size: 18px;
+}
+
+/* Row Action Menu - Just the trigger button container */
+.row-action-menu {
+    position: relative;
+}
+
+/* Highlight the menu button when dropdown is open */
+.row-action-menu.open .row-action-btn {
+    background: rgba(0, 0, 0, 0.08);
+    color: var(--table-text-primary);
+}
+
+/* Keep row actions visible when menu is open */
+.modern-table-row:has(.row-action-menu.open) .row-actions {
+    opacity: 1;
+}
+
+/*
+ * Global Action Dropdown Portal - appended to body
+ * This completely escapes all stacking contexts
+ */
+#action-dropdown-portal {
+    position: fixed;
+    min-width: 160px;
+    width: max-content;
+    background: #ffffff;
+    border: 1px solid var(--table-border);
+    border-radius: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 99999;
+    display: none;
+    flex-direction: column;
+    padding: 4px;
+}
+
+#action-dropdown-portal.visible {
+    display: flex;
+}
+
+#action-dropdown-portal .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--table-text-primary, #172B4D);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+    transition: background 0.1s ease;
+}
+
+#action-dropdown-portal .dropdown-item:hover {
+    background: var(--table-row-hover, #f4f5f7);
+}
+
+#action-dropdown-portal .dropdown-item.danger {
+    color: #dc2626;
+}
+
+#action-dropdown-portal .dropdown-item .material-symbols-sharp {
+    font-family: 'Material Symbols Sharp';
+    font-size: 18px;
+    color: var(--table-text-secondary, #6b778c);
+    font-weight: 300;
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+}
+
+#action-dropdown-portal .dropdown-item.danger .material-symbols-sharp {
+    color: #dc2626;
+}
+
+#action-dropdown-portal .dropdown-divider {
+    height: 1px;
+    background: var(--table-border, #DFE1E6);
+    margin: 4px 0;
+}
+
+/* Row Action Dropdown (inline version) */
+.row-action-menu {
+    position: static; /* Allow dropdown to escape sticky parent */
+}
+
+/* Row action menu when open - boost entire sticky column z-index */
+.row-action-menu.open ~ *,
+.modern-table-row:has(.row-action-menu.open) .col-actions {
+    z-index: 10000 !important;
+}
+
+.action-dropdown {
+    position: fixed; /* Fixed to escape sticky stacking context */
+    min-width: 160px;
+    width: max-content;
+    background: #ffffff;
+    border: 1px solid var(--table-border, #DFE1E6);
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 99999; /* Very high to appear above everything */
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+}
+
+/* Flip dropdown upward when near bottom of viewport */
+.action-dropdown.flip-up {
+    /* Handled via JS positioning */
+}
+
+.action-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--table-text-primary, #172B4D);
+    background: transparent;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+    transition: background 0.1s ease;
+    width: 100%;
+}
+
+.action-item:hover {
+    background: var(--table-row-hover, #f4f5f7);
+}
+
+.action-item.danger {
+    color: #dc2626;
+}
+
+.action-item .material-symbols-sharp {
+    font-family: 'Material Symbols Sharp';
+    font-size: 18px;
+    color: var(--table-text-secondary, #6b778c);
+    font-weight: 300;
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+}
+
+.action-item.danger .material-symbols-sharp {
+    color: #dc2626;
+}
+
+.action-divider {
+    height: 1px;
+    background: var(--table-border, #DFE1E6);
+    margin: 4px 0;
+}
+
+/* Suite/Group Row */
+.modern-table-row.suite-row {
+    background: rgba(0, 0, 0, 0.01);
+    font-weight: 500;
+}
+
+.modern-table-row.suite-row .col-name {
+    gap: 8px;
+}
+
+.modern-table-row.suite-row .expand-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: none;
+    background: transparent;
+    color: var(--table-text-secondary);
+    cursor: pointer;
+    border-radius: 0;
+    transition: transform 0.2s ease;
+}
+
+.modern-table-row.suite-row .expand-toggle .material-symbols-sharp {
+    font-size: 18px;
+}
+
+.modern-table-row.suite-row.collapsed .expand-toggle {
+    transform: rotate(-90deg);
+}
+
+.modern-table-row.suite-row .suite-icon {
+    color: #6366f1;
+}
+
+.modern-table-row.suite-row .suite-icon .material-symbols-sharp {
+    font-size: 18px;
+}
+
+.modern-table-row.suite-row .suite-count {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--table-text-muted);
+    margin-left: 8px;
+}
+
+/* Nested rows (test cases under suite) */
+.modern-table-row.nested {
+    padding-left: 48px;
+}
+
+/* Empty State */
+.modern-table-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    color: var(--table-text-secondary);
+    text-align: center;
+}
+
+.modern-table-empty .material-symbols-sharp {
+    font-size: 48px;
+    color: var(--table-text-muted);
+    margin-bottom: 16px;
+}
+
+.modern-table-empty-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--table-text-primary);
+    margin-bottom: 8px;
+}
+
+.modern-table-empty-description {
+    font-size: 14px;
+    color: var(--table-text-secondary);
+    max-width: 300px;
+}
+
+/* Loading State */
+.modern-table-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+}
+
+.modern-table-loading .spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--table-divider);
+    border-top-color: var(--coco-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Floating Bulk Selection Bar - Marketing V2 Extension Style (Light Theme) */
+/* Fixed to bottom of viewport, matches extension design system */
+.modern-table-bulk-bar {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+    background: #FFFFFF; /* --white from marketing-v2 */
+    color: #393939; /* --black-800 */
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 0; /* Sharp edges like marketing-v2 */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #E9E9E9; /* --border-color */
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0.3s;
+}
+
+.modern-table-bulk-bar.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.modern-table-bulk-bar .bulk-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 16px;
+    border-right: 1px solid #E9E9E9; /* --border-color */
+}
+
+.modern-table-bulk-bar .bulk-count::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #9FE793; /* --green-300 from marketing-v2 */
+    border-radius: 50%;
+}
+
+.modern-table-bulk-bar .bulk-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Base button styles */
+.modern-table-bulk-bar .bulk-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 0; /* Sharp edges per brand */
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modern-table-bulk-bar .bulk-action-btn .material-symbols-sharp {
+    font-size: 18px;
+}
+
+/* Primary action - Run (filled button, highest emphasis) */
+.modern-table-bulk-bar .bulk-action-btn[data-action="run"] {
+    background: #9FE793; /* --green-300 brand color */
+    color: #000100; /* --black */
+    border: 1px solid #9FE793;
+}
+
+.modern-table-bulk-bar .bulk-action-btn[data-action="run"]:hover {
+    background: #8BD47E; /* Slightly darker green */
+    border-color: #8BD47E;
+}
+
+/* Secondary actions - Move to Suite, Export (ghost/outlined, medium emphasis) */
+.modern-table-bulk-bar .bulk-action-btn[data-action="assign"],
+.modern-table-bulk-bar .bulk-action-btn[data-action="export"] {
+    background: transparent;
+    color: #393939; /* --black-800 */
+    border: 1px solid #393939;
+}
+
+.modern-table-bulk-bar .bulk-action-btn[data-action="assign"]:hover,
+.modern-table-bulk-bar .bulk-action-btn[data-action="export"]:hover {
+    background: #393939;
+    color: #FFFFFF;
+}
+
+/* More actions button (icon only) */
+.modern-table-bulk-bar .bulk-action-btn[data-action="more"] {
+    background: transparent;
+    color: #393939;
+    border: 1px solid #393939;
+    padding: 8px 10px;
+}
+
+.modern-table-bulk-bar .bulk-action-btn[data-action="more"]:hover {
+    background: #393939;
+    color: #FFFFFF;
+}
+
+/* Bulk action menu container */
+.bulk-action-menu {
+    position: relative;
+}
+
+/* Bulk action dropdown - opens UPWARD since bar is at bottom */
+.bulk-action-dropdown {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    margin-bottom: 4px;
+    min-width: 160px;
+    background: var(--table-bg, #fff);
+    border: 1px solid var(--table-border, rgba(0,0,0,0.1));
+    border-radius: 0;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+
+.bulk-action-menu:hover .bulk-action-dropdown,
+.bulk-action-menu.open .bulk-action-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.bulk-action-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--table-text-primary, #1a1a1a);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.1s ease;
+}
+
+.bulk-action-dropdown-item:first-child {
+    border-radius: 0;
+}
+
+.bulk-action-dropdown-item:last-child {
+    border-radius: 0;
+}
+
+.bulk-action-dropdown-item:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.bulk-action-dropdown-item .material-symbols-sharp {
+    font-size: 18px;
+    color: var(--table-text-secondary, #6b7280);
+}
+
+.bulk-action-dropdown-item.danger {
+    color: #dc2626;
+}
+
+.bulk-action-dropdown-item.danger .material-symbols-sharp {
+    color: #dc2626;
+}
+
+.bulk-action-dropdown-item.danger:hover {
+    background: rgba(220, 38, 38, 0.08);
+}
+
+.bulk-dropdown-divider {
+    height: 1px;
+    background: var(--table-divider, rgba(0,0,0,0.06));
+    margin: 4px 0;
+}
+
+/* Close/deselect button */
+.modern-table-bulk-bar .bulk-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-left: 8px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid #E9E9E9; /* --border-color */
+    border-radius: 0; /* Sharp edges */
+    color: #4D4D4D; /* --black-700 */
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modern-table-bulk-bar .bulk-close-btn:hover {
+    background: #9FE793; /* --green-300 */
+    border-color: #9FE793;
+    color: #000100; /* --black */
+}
+
+.modern-table-bulk-bar .bulk-close-btn .material-symbols-sharp {
+    font-size: 18px;
+}
+
+/* Table Toolbar - 2025 Best Practice */
+.modern-table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--table-divider);
+    background: var(--table-bg);
+}
+
+.modern-table-toolbar .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.modern-table-toolbar .table-count {
+    font-size: 13px;
+    color: var(--table-text-secondary);
+}
+
+.modern-table-toolbar .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.modern-table-toolbar .toolbar-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--table-text-secondary);
+    background: transparent;
+    border: 1px solid var(--table-border);
+    border-radius: 0;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.modern-table-toolbar .toolbar-btn:hover {
+    background: var(--table-row-hover);
+    color: var(--table-text-primary);
+    border-color: var(--table-text-muted);
+}
+
+.modern-table-toolbar .toolbar-btn .material-symbols-sharp {
+    font-size: 18px;
+}
+
+/* Columns Toggle Dropdown */
+.columns-toggle {
+    position: relative;
+}
+
+.columns-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    min-width: 180px;
+    background: var(--table-bg);
+    border: 1px solid var(--table-border);
+    border-radius: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.columns-toggle.open .columns-dropdown {
+    display: flex;
+}
+
+.columns-dropdown-header {
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--table-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--table-divider);
+}
+
+.columns-dropdown-list {
+    padding: 8px 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.column-toggle-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--table-text-primary);
+    cursor: pointer;
+    transition: background 0.1s ease;
+}
+
+.column-toggle-item:hover {
+    background: var(--table-row-hover);
+}
+
+.column-toggle-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #6b7280 !important; /* Grey checkbox */
+    cursor: pointer;
+}
+
+.column-toggle-item span {
+    flex: 1;
+}
+
+/* Hidden column indicator */
+.column-toggle-item.hidden span {
+    color: var(--table-text-muted);
+    text-decoration: line-through;
+}
+
+.columns-dropdown-footer {
+    padding: 8px 12px;
+    border-top: 1px solid var(--table-divider);
+}
+
+.columns-dropdown-footer .show-all-btn {
+    width: 100%;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--coco-primary);
+    background: transparent;
+    border: 1px solid var(--coco-primary);
+    border-radius: 0;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.columns-dropdown-footer .show-all-btn:hover {
+    background: var(--coco-primary);
+    color: white;
+}
+
+/* Group Indicator - 2025 Best Practice */
+.group-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    background: rgba(76, 175, 80, 0.08);
+    border: 1px solid rgba(76, 175, 80, 0.2);
+    border-radius: 0;
+    font-size: 12px;
+    color: var(--table-text-secondary);
+    margin-left: 12px;
+}
+
+.group-indicator > .material-symbols-sharp {
+    font-size: 14px;
+    color: #4CAF50;
+}
+
+/* Group levels container */
+.group-levels {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Arrow separator between levels */
+.group-level-separator {
+    color: var(--table-text-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Individual group level pill */
+.group-level-pill {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px 2px 10px;
+    background: rgba(76, 175, 80, 0.12);
+    border-radius: 0;
+    transition: background 0.15s ease;
+}
+
+.group-level-pill:hover {
+    background: rgba(76, 175, 80, 0.2);
+}
+
+.group-level-name {
+    font-weight: 600;
+    color: #2E7D32;
+    text-transform: capitalize;
+    font-size: 12px;
+}
+
+/* Remove button for individual group level */
+.group-level-remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 50%;
+    color: var(--table-text-muted);
+    transition: all 0.15s ease;
+}
+
+.group-level-remove:hover {
+    background: rgba(0, 0, 0, 0.15);
+    color: var(--table-text-primary);
+}
+
+.group-level-remove .material-symbols-sharp {
+    font-size: 12px;
+}
+
+/* Group Header Row - 2025 Best Practice */
+/* Subtle background differentiation for visual hierarchy */
+/* Group container */
+.modern-table-group {
+    position: relative;
+}
+
+/* Group children container */
+.modern-table-group-children {
+    position: relative;
+}
+
+/* Second level group indentation */
+.modern-table-group .modern-table-group {
+    margin-left: 0;
+}
+
+.modern-table-group-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px; /* Same padding as rows */
+    background: #F6F6F6; /* --light-bg from brand guidelines - subtle differentiation */
+    border-bottom: 1px solid var(--table-divider);
+    font-weight: 600;
+    font-size: 13px;
+    color: #393939; /* --black-800 for strong text */
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    z-index: 5;
+    box-sizing: border-box;
+    /* Width is set dynamically via JS to match actual header row width */
+}
+
+/* Sticky right spacer for group header - aligns with frozen action column */
+.modern-table-group-header .group-action-spacer {
+    width: 76px; /* Match col-actions width */
+    height: 100%;
+    background: var(--table-bg); /* White to match action column background */
+    border-left: 1px solid var(--table-border);
+    margin-left: auto;
+    flex-shrink: 0;
+    position: sticky;
+    right: 0;
+    align-self: stretch;
+    margin-right: -16px; /* Compensate for group header padding */
+}
+
+
+/* Group Select Checkbox */
+.modern-table-group-header .group-select {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #6b7280 !important; /* Grey checkbox */
+    flex-shrink: 0;
+}
+
+.modern-table-group-header:hover {
+    background: #ECECEC; /* Slightly darker on hover for feedback */
+}
+
+/* Dark mode: group header */
+[data-theme="dark"] .modern-table-group-header {
+    background: #262626;
+}
+
+[data-theme="dark"] .modern-table-group-header:hover {
+    background: #2d2d2d;
+}
+
+/* Dark mode: sticky spacer */
+[data-theme="dark"] .modern-table-group-header .group-action-spacer {
+    background: #1a1a1a;
+}
+
+.modern-table-group-header .group-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.modern-table-group-header .group-toggle .material-symbols-sharp {
+    font-size: 18px;
+    color: var(--table-text-muted);
+}
+
+.modern-table-group-header.collapsed .group-toggle {
+    transform: rotate(-90deg);
+}
+
+.modern-table-group-header .group-value {
+    /* 2025 Best Practice: Don't use flex:1 which pushes count to far right edge */
+    /* This prevents collision with sticky action column when chat panel narrows table */
+    font-weight: 600;
+}
+
+.modern-table-group-header .group-count {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--table-text-muted);
+    background: var(--table-bg);
+    padding: 2px 8px;
+    border-radius: 0;
+    /* 2025 Best Practice: Keep count badge inline after group name */
+    margin-left: 12px;
+}
+
+/* Group content cell - spans full width */
+.col-group-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+/* Group toggle button */
+.group-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: background 0.15s ease;
+}
+
+.group-toggle:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.group-toggle .material-symbols-sharp {
+    font-size: 18px;
+    color: var(--black-500);
+    transition: transform 0.2s ease;
+}
+
+/* Group icon */
+.group-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--black-500);
+}
+
+.group-icon .material-symbols-sharp {
+    font-size: 18px;
+}
+
+/* Group name */
+.group-name {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--black-700);
+}
+
+/* Hidden rows when group is collapsed */
+.modern-table-group.collapsed .modern-table-row {
+    display: none;
+}
+
+/* Hide nested groups when parent is collapsed */
+.modern-table-group.collapsed .modern-table-group {
+    display: none;
+}
+
+/* ========================================
+   Grouped Rows Indentation
+   Rows inside groups are indented to align
+   their checkboxes with the group header checkbox
+   ======================================== */
+
+/* Rows inside groups (level 1) - indent to align checkbox with group header */
+.modern-table-group:not(.nested) > .modern-table-group-children > .modern-table-row,
+.modern-table-group:not(.nested) > .modern-table-row {
+    padding-left: 32px; /* 16px base + 16px indent to align checkbox with group header */
+}
+
+/* ========================================
+   Nested Groups - 2-Level Grouping
+   2025 Best Practice: Visual hierarchy through
+   indentation and subtle color differentiation
+   ======================================== */
+
+/* Nested group container */
+.modern-table-group.nested {
+    margin-left: 24px; /* Indentation for visual hierarchy */
+    border-left: 2px solid var(--table-divider); /* Visual connection line */
+}
+
+/* Nested group header - slightly lighter background */
+.modern-table-group-header.nested {
+    background: #FAFAFA; /* Lighter than parent group (#F6F6F6) */
+    padding-left: 16px; /* Same as level 0 for consistent checkbox alignment */
+    font-size: 12px; /* Slightly smaller for hierarchy */
+}
+
+.modern-table-group-header.nested:hover {
+    background: #F0F0F0;
+}
+
+/* Dark mode: nested group header */
+[data-theme="dark"] .modern-table-group-header.nested {
+    background: #222222;
+}
+
+[data-theme="dark"] .modern-table-group-header.nested:hover {
+    background: #292929;
+}
+
+/* Nested group header pseudo-element inherits from parent ::after */
+
+/* Nested group toggle icon - slightly smaller */
+.modern-table-group-header.nested .group-toggle .material-symbols-sharp {
+    font-size: 16px;
+}
+
+/* Nested group checkbox - same size as other checkboxes for consistency */
+.modern-table-group-header.nested .group-select {
+    width: 16px;
+    height: 16px;
+}
+
+/* Nested group count badge */
+.modern-table-group-header.nested .group-count {
+    font-size: 10px;
+    padding: 1px 6px;
+}
+
+/* Rows inside nested groups - additional indent */
+.modern-table-group.nested > .modern-table-group-children > .modern-table-row,
+.modern-table-group.nested > .modern-table-row {
+    padding-left: 32px; /* Same as level 0 rows to align checkbox with nested header checkbox */
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .modern-table-header-cell.col-suite,
+    .modern-table-cell.col-suite {
+        display: none;
+    }
+}
+
+@media (max-width: 1024px) {
+    .modern-table-header-cell.col-type,
+    .modern-table-cell.col-type,
+    .modern-table-header-cell.col-category,
+    .modern-table-cell.col-category,
+    .modern-table-header-cell.col-assignee,
+    .modern-table-cell.col-assignee,
+    .modern-table-header-cell.col-created,
+    .modern-table-cell.col-created {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .modern-table-header-cell.col-priority,
+    .modern-table-cell.col-priority,
+    .modern-table-header-cell.col-story,
+    .modern-table-cell.col-story {
+        display: none;
+    }
+
+    .modern-table-header,
+    .modern-table-row {
+        padding: 0 12px;
+    }
+}

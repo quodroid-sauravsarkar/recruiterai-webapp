@@ -1,0 +1,105 @@
+syntax = "proto3";
+
+package recruiterai;
+
+// RecruiterAI Agent Service
+// Handles AI agent requests for recruitment tasks
+
+service AgentService {
+    // Process a chat message and return AI response
+    rpc ProcessMessage(MessageRequest) returns (MessageResponse);
+
+    // Stream AI responses for real-time updates
+    rpc StreamMessage(MessageRequest) returns (stream StreamResponse);
+
+    // Execute a command
+    rpc ExecuteCommand(CommandRequest) returns (CommandResponse);
+
+    // List available commands
+    rpc ListCommands(Empty) returns (CommandListResponse);
+
+    // Health check
+    rpc HealthCheck(Empty) returns (HealthResponse);
+}
+
+// Empty message for requests that don't need parameters
+message Empty {}
+
+// Message request for AI processing
+message MessageRequest {
+    string tenant_id = 1;
+    string user_id = 2;
+    string conversation_id = 3;
+    string message = 4;
+    string context_type = 5;  // general, job, candidate
+    string context_id = 6;    // ID of related entity
+}
+
+// Message response from AI
+message MessageResponse {
+    string task_id = 1;
+    string content = 2;
+    string thinking = 3;
+    repeated ToolCall tool_calls = 4;
+    repeated string agents_used = 5;
+    bool success = 6;
+    string error = 7;
+}
+
+// Streaming response for real-time updates
+message StreamResponse {
+    enum EventType {
+        THINKING = 0;
+        CONTENT = 1;
+        TOOL_CALL = 2;
+        COMPLETE = 3;
+        ERROR = 4;
+    }
+    EventType event_type = 1;
+    string content = 2;
+    ToolCall tool_call = 3;
+}
+
+// Tool call details
+message ToolCall {
+    string tool_name = 1;
+    string input = 2;
+    string output = 3;
+    bool success = 4;
+}
+
+// Command execution request
+message CommandRequest {
+    string tenant_id = 1;
+    string user_id = 2;
+    string command_name = 3;
+    map<string, string> params = 4;
+}
+
+// Command execution response
+message CommandResponse {
+    string status = 1;  // success, error
+    map<string, string> data = 2;
+    string message = 3;
+    string error = 4;
+}
+
+// List of available commands
+message CommandListResponse {
+    repeated CommandInfo commands = 1;
+}
+
+// Command information
+message CommandInfo {
+    string name = 1;
+    string description = 2;
+    repeated string required_params = 3;
+    repeated string optional_params = 4;
+}
+
+// Health check response
+message HealthResponse {
+    bool healthy = 1;
+    string service = 2;
+    string timestamp = 3;
+}
